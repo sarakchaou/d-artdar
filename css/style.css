@@ -178,10 +178,10 @@ ul { list-style: none; }
   margin-top: 40px;
   padding: 0 30px;
 }
-.coordonnees { font-style: normal; text-align: center; display: flex; flex-direction: column; gap: 24px; }
+.coordonnees { font-style: normal; text-align: center; display: flex; flex-direction: column; gap: 12px; }
 .bloc-contact { display: flex; flex-direction: column; align-items: center; font-size: 36px; line-height: 1.1; }
 .bloc-contact a, .bloc-contact p { display: block; }
-.icone { width: 48px; height: 48px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+.icone { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
 
 /* ---------- Icônes Font Awesome (réseaux sociaux) ---------- */
 .reseaux { align-items: center;
@@ -338,9 +338,9 @@ padding: 5px; }
 .apropos-texte p { font-size: clamp(14px, 1.4vw, 20px); margin-bottom: 1.6vh; }
 
 /* --- Contact --- */
-.contact-corps { margin-top: 4vh; gap: 4vw; }
-.bloc-contact { font-size: clamp(20px, 2.5vw, 36px); }
-.bio { font-size: clamp(14px, 1.4vw, 20px); }
+.contact-corps { margin-top: 2vh; gap: 4vw; }
+.bloc-contact { font-size: clamp(18px, 2vw, 28px); }
+.bio { font-size: clamp(14px, 1.2vw, 17px); }
 
 /* --- Pages Miroirs, Tables, Portes, Coffres : centrées sous la nav --- */
 .categorie {
