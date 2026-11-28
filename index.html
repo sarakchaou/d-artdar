@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>D'Art Dar – Atelier de création et de restauration de meubles</title>
+  <meta name="description" content="D'Art Dar, atelier de création et de restauration de meubles en bois artisanaux à Tunis : miroirs, tables, portes sculptées, coffres et bureaux en bois.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Buda:wght@300&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -173,32 +174,11 @@
   </div>
 </div>
 
-<script>
-  const form = document.getElementById('form-newsletter');
-  const popup = document.getElementById('popup-newsletter');
-  const texte = document.getElementById('popup-texte');
-  const fermer = document.getElementById('popup-fermer');
 
-  function ouvrir(email) {
-    texte.textContent = 'Votre inscription à la newsletter a bien été prise en compte (' + email + ').';
-    popup.hidden = false;
-    fermer.focus();
-  }
-  function fermerPopup() { popup.hidden = true; }
+<script src="js/script.js"></script>
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();                          // empêche le rechargement de la page
-    const email = form.email.value.trim();
-    if (!email) return;                          // rien si l'e-mail est vide
-    ouvrir(email);
-    form.reset();                                // vide les champs
-  });
-
-  fermer.addEventListener('click', fermerPopup);
-  popup.addEventListener('click', function (e) { if (e.target === popup) fermerPopup(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerPopup(); });
-</script>
 <!-- ============ ÉCRAN 4 : FIN ============ -->
+
 </body>
 </html>
 

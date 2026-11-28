@@ -1,0 +1,729 @@
+/* ===== BASE ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Buda', serif;
+  font-weight: 300;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Encadré qui remplace les images */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  
+  
+  border: 1px solid #fff;
+  color: #d7d7d7;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+/* Quand vous mettrez de vraies images : <img> avec .ph img {width:100%;height:100%;object-fit:cover} */
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Un écran = 1440 x 900 sur le design */
+.ecran {
+  position: relative;
+  min-height: 900px;
+  padding: 84px 60px 40px;
+}
+
+/* Traits sous les titres */
+.trait-h { height: 1px; width: 110px; background: #fff; }
+.trait-centre { margin: 8px auto 0; width: 190px; }
+.trait-large { width: 485px; max-width: 80%; }
+.trait-v { width: 1px; height: 130px; background: #fff; }
+#trait-large {margin-left: 8px auto 0; width: 190px;}
+
+.titre-centre {
+  text-align: center;
+  font-size: 69px;
+  font-weight: 300;
+  padding-top: 60px;
+}
+
+
+/* ===== NAV (commune à tous les écrans) ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 84px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px 0 212px;
+}
+.nav-liste { display: flex; align-items: center; gap: 100px; }
+.nav-liste a { font-size: 24px; color: #fff; }
+.nav-liste a.actif { border-bottom: 1px solid #fff; padding-bottom: 2px; }
+.fleche { font-size: 14px; }
+.a-sous-menu { position: relative; }
+.sous-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #fff;
+  padding: 10px 0;
+}
+.sous-menu a { display: block; padding: 6px 16px; font-size: 20px; }
+.a-sous-menu:hover .sous-menu { display: block; }
+.ph-logo { width: 64px; height: 64px; padding: 2px; font-size: 8px; border: none; background: transparent; }
+
+
+/* ===== ÉCRAN 1 : ACCUEIL ===== */
+.accueil {
+  padding: 0;
+  margin-top: -84px;           /* l'image passe derrière la nav */
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+.ph-fond {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: none;
+  opacity: .46;
+}
+.accueil h1 {
+  position: relative;
+  z-index: 1;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 96px;
+  line-height: 1.2;
+  max-width: 1054px;
+  padding: 0 20px;
+  margin-top: -80px;
+}
+.ph-logo-grand {
+  position: absolute;
+  z-index: 1;
+  bottom: 83px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 199px;
+  height: 199px;
+  border: none;
+  background: transparent;
+  color: #fff;
+}
+
+
+/* ===== ÉCRAN 2 : CRÉATIONS ===== */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(4, 284px);
+  justify-content: center;
+  gap: 40px;
+  margin-top: 120px;
+}
+.carte { position: relative; display: block; height: 379px; }
+.carte .ph { width: 100%; height: 100%; border: 3px solid #fff; }
+.carte img { opacity: .64; }
+.carte-titre {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 48px;
+  line-height: 1.15;
+  text-shadow: 0 0 8px rgba(0,0,0,.6);
+}
+.portecrea { object-position: 64% 91%; }
+
+
+/* ===== ÉCRAN 3 : À PROPOS ===== */
+.apropos {
+  display: grid;
+  grid-template-columns: 650px 1fr;
+  gap: 60px;
+  align-items: center;
+  padding-left: 114px;
+  padding-right: 90px;
+}
+.apropos-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.apropos-photos .ph { height: 281px; border: 3px solid #fff; }
+.apropos-photos .ph.large { grid-column: 1 / -1; height: 281px; margin-top: 28px; }
+.apropos-texte h2 { font-size: 69px; font-weight: 300; text-align: center; }
+.apropos-texte .trait-h { width: 197px; margin: 8px auto 20px; }
+.apropos-texte p { font-size: 20px; line-height: 1.4; margin-bottom: 20px; }
+
+
+/* ===== ÉCRAN 4 : CONTACT & NEWSLETTER ===== */
+.contact-corps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 40px;
+  padding: 0 30px;
+}
+.coordonnees { font-style: normal; text-align: center; display: flex; flex-direction: column; gap: 24px; }
+.bloc-contact { display: flex; flex-direction: column; align-items: center; font-size: 36px; line-height: 1.1; }
+.bloc-contact a, .bloc-contact p { display: block; }
+.icone { width: 48px; height: 48px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+
+/* ---------- Icônes Font Awesome (réseaux sociaux) ---------- */
+.reseaux { align-items: center;
+padding: 5px; }
+.reseaux a { color: #fff; transition: transform .25s ease, opacity .25s ease; }
+.reseaux i { font-size: 32px; line-height: 1; padding: 8px; }
+
+@media (hover: hover) {
+  .reseaux a:hover { transform: scale(1.15); opacity: .8; }
+}
+
+@media (max-width: 900px) {
+  body .reseaux i { font-size: clamp(24px, 7vw, 32px); }
+}
+
+.contact-droite { display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
+.bio { font-size: 20px; line-height: 1.4; text-align: justify; max-width: 419px; }
+
+.newsletter { margin-top: 24px; width: 338px; text-align: center; font-family: 'Inter', sans-serif; }
+.newsletter h3 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.sous-titre { font-size: 20px; color: #d7d7d7; margin: 8px 0 12px; }
+.newsletter input {
+  width: 100%;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: rgba(208,208,208,.15);
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+}
+.newsletter input::placeholder { color: rgba(255,255,255,.9); }
+.ligne-email { display: flex; gap: 12px; margin-top: 8px; }
+.ligne-email input { height: 40px; background: #fff; color: #000; font-size: 14px; }
+.ligne-email input::placeholder { color: #555; }
+.ligne-email button {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+/* ===== PAGES CATÉGORIES (écrans 5 à 8) ===== */
+.categorie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding-top: 110px;
+}
+.galerie { display: grid; gap: 28px; }
+.galerie .ph { width: 100%; }
+
+/* Titre vertical (lu de bas en haut) + trait à droite */
+.titre-vertical { display: flex; align-items: center; gap: 12px; }
+.titre-vertical h1 {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 69px;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+
+/* ===== ÉCRAN 5 : MIROIRS (4 colonnes x 2) ===== */
+.cat-miroirs .galerie { grid-template-columns: repeat(4, 248px); gap: 42px 42px; }
+.cat-miroirs .ph { height: 331px; }
+.miroir8 { object-position: 50% 35%; }
+
+/* ===== ÉCRAN 6 : TABLES (3 colonnes x 2) ===== */
+.cat-tables .galerie { grid-template-columns: repeat(3, 341px); gap: 28px 46px; }
+.cat-tables .ph { height: 256px; }
+.table3 { object-position: 50% 100%; }
+.table4 { object-position: 50% 90%; }
+
+
+/* ===== ÉCRAN 7 : PORTES (titre à gauche, 2 colonnes x 2) ===== */
+.cat-portes { justify-content: space-around; padding: 110px 120px 40px; }
+.titre-horizontal h1 { font-size: 69px; font-weight: 300; }
+.titre-horizontal .trait-h { width: 104px; margin-top: 4px; margin-left: 16px; }
+.cat-portes .galerie { grid-template-columns: repeat(2, 256px); gap: 28px 150px; }
+.cat-portes .ph { height: 341px; }
+.porte4 { object-position: 50% 91%; }
+.porte1 { object-position: 64% 91%; }
+
+
+/* ===== ÉCRAN 8 : COFFRES & BUREAUX (3 colonnes x 2) ===== */
+.cat-bureaux .galerie { grid-template-columns: repeat(3, 241px); gap: 50px 140px; }
+.cat-bureaux .ph { height: 241px; }
+.coffre1 { object-position: 50% 67%; }
+.bureau1 { object-position: 50% 100%; }
+.bureau2 { object-position: 64% 91%; }
+.bureau3 { object-position: 64% 91%; }
+
+
+
+
+
+
+
+
+
+
+/* ===== ÉCRANS ADAPTÉS À LA FENÊTRE ===== */
+
+/* Chaque écran = au moins la hauteur de la fenêtre, contenu centré */
+.ecran {
+  min-height: 100vh;
+  padding: 84px 4vw 3vh;
+}
+.accueil { padding: 0; }
+
+/* --- Créations et Contact : tout centré verticalement --- */
+.creations,
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.titre-centre {
+  padding-top: 0;
+  font-size: clamp(40px, 5vw, 69px);
+}
+
+/* --- Créations : 4 cartes qui rétrécissent avec la fenêtre --- */
+.grille-cartes {
+  grid-template-columns: repeat(4, minmax(0, 284px));
+  gap: 2.5vw;
+  width: 100%;
+  max-width: 1256px;
+  margin: 6vh auto 0;
+}
+.carte { height: auto; aspect-ratio: 284 / 379; }
+.carte-titre { font-size: clamp(26px, 3.3vw, 48px); }
+
+/* --- À propos --- */
+.apropos {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 4vw;
+  align-content: center;
+  padding-left: 6vw;
+  padding-right: 6vw;
+}
+.apropos-photos .ph,
+.apropos-photos .ph.large { height: clamp(140px, 31vh, 281px); }
+.apropos-texte h2 { font-size: clamp(40px, 5vw, 69px); }
+.apropos-texte p { font-size: clamp(14px, 1.4vw, 20px); margin-bottom: 1.6vh; }
+
+/* --- Contact --- */
+.contact-corps { margin-top: 4vh; gap: 4vw; }
+.bloc-contact { font-size: clamp(20px, 2.5vw, 36px); }
+.bio { font-size: clamp(14px, 1.4vw, 20px); }
+
+/* --- Pages Miroirs, Tables, Portes, Coffres : centrées sous la nav --- */
+.categorie {
+  min-height: calc(100vh - 84px);
+  padding: 20px 4vw;
+  align-items: center;
+  justify-content: center;
+}
+.titre-vertical h1,
+.titre-horizontal h1 { font-size: clamp(40px, 5vw, 69px); }
+
+/* Chaque photo a une hauteur --h qui s'adapte à la hauteur de la fenêtre :
+   les 2 rangées tiennent toujours à l'écran */
+.galerie { --h: 300px; }
+
+.cat-miroirs .galerie {
+  --h: min(331px, calc((100vh - 84px - 110px) / 2));
+  grid-template-columns: repeat(4, calc(var(--h) * 248 / 331));
+  gap: 28px 3vw;
+}
+.cat-tables .galerie {
+  --h: min(256px, calc((100vh - 84px - 110px) / 2));
+  grid-template-columns: repeat(3, calc(var(--h) * 341 / 256));
+  gap: 28px 3vw;
+}
+.cat-portes .galerie {
+  --h: min(341px, calc((100vh - 84px - 110px) / 2));
+  grid-template-columns: repeat(2, calc(var(--h) * 256 / 341));
+  gap: 28px 8vw;
+}
+.cat-bureaux .galerie {
+  --h: min(241px, calc((100vh - 84px - 110px) / 2));
+  grid-template-columns: repeat(3, var(--h));
+  gap: 28px 6vw;
+}
+.cat-miroirs .ph,
+.cat-tables .ph,
+.cat-portes .ph,
+.cat-bureaux .ph { height: var(--h); }
+
+.cat-portes { gap: 6vw; padding: 20px 6vw; }
+
+
+
+
+/* ================================================================
+   VERSION TÉLÉPHONE (maquette Figma mobile : 392 px de large)
+   Ne s'applique qu'en dessous de 480 px. Le bureau ne change pas.
+   ================================================================ */
+@media (max-width: 900px) {
+
+  body {
+    --nav: 76px;
+    --titre: clamp(26px, 12.2vw, 52px);   /* 48px sur la maquette */
+    --texte: clamp(10px, 3.06vw, 16px);   /* 12px sur la maquette */
+  }
+
+  /* ---------- Base de chaque écran ---------- */
+  body .ecran {
+    min-height: calc(100vh - var(--nav));
+    min-height: calc(100svh - var(--nav));
+    padding: 6vw 5vw 10vw;
+  }
+
+  /* ---------- NAV ---------- */
+  body .nav { height: var(--nav); padding: 0 4vw 0 5vw; gap: 3vw; }
+  body .nav-liste { flex: 1; gap: 0; justify-content: space-between; }
+  body .nav-liste a { font-size: clamp(11px, 3.57vw, 16px); }
+
+  body .ph-logo { width: clamp(36px, 11.7vw, 56px); height: clamp(36px, 11.7vw, 56px); flex: none; }
+  body .sous-menu { min-width: 160px; }
+  .a-sous-menu:focus-within .sous-menu { display: block; }
+
+  
+
+  /* ---------- ÉCRAN 1 : ACCUEIL ---------- */
+  body .accueil {
+    margin-top: calc(var(--nav) * -1);
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0 2vw;
+  }
+  body .ph-fond img { object-position: 54% 50%; }
+  body .accueil h1 {
+    font-size: clamp(24px, 10.2vw, 52px);
+    line-height: 1.5;
+    margin-top: 0;
+    max-width: 100%;
+    padding: 0;
+  }
+  body .ph-logo-grand {
+    width: clamp(90px, 33vw, 170px);
+    height: clamp(90px, 33vw, 170px);
+    bottom: 6vh;
+  }
+
+  /* ---------- ÉCRAN 2 : CRÉATIONS ---------- */
+  body .creations { justify-content: center; }
+  body .titre-centre { font-size: var(--titre); padding-top: 0; }
+  body .trait-centre { width: 31.6vw; }
+  body .grille-cartes {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8vw;
+    width: 100%;
+    max-width: 560px;
+    margin: 26vw auto 0;
+  }
+body .carte { height: auto; aspect-ratio: 1 / 1; }
+  body .carte .ph { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  body .carte-titre { font-size: clamp(17px, 8.2vw, 36px); }
+  /* Ordre maquette : Miroirs | Portes, puis Tables | Coffres & Bureaux */
+  body .grille-cartes .carte:nth-child(3) { order: 2; }
+  body .grille-cartes .carte:nth-child(2) { order: 3; }
+
+  /* ---------- ÉCRAN 3 : À PROPOS ---------- */
+  body .apropos {
+    display: grid;
+    grid-template-columns: 29.7% 1fr;
+    column-gap: 8%;
+    row-gap: 3vw;
+    align-content: center;
+    padding: 6vw 5.4vw 10vw;
+  }
+  body .apropos-photos { display: contents; }
+  body .apropos-photos .ph {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 104 / 157;
+    border-width: 3px;
+  }
+  /* De haut en bas sur la maquette : 3e, 2e, puis 1re photo */
+  body .apropos-photos .ph:nth-child(3) { grid-column: 1; grid-row: 1; }
+  body .apropos-photos .ph:nth-child(2) { grid-column: 1; grid-row: 2; }
+  body .apropos-photos .ph:nth-child(1) { grid-column: 1; grid-row: 3; }
+  body .apropos-photos .ph.large {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    aspect-ratio: 353 / 165;
+    margin-top: 1vw;
+  }
+  body .apropos-texte { grid-column: 2; grid-row: 1 / 4; }
+  body .apropos-texte h2 { font-size: var(--titre); line-height: 1.1; }
+  body .apropos-texte .trait-h { width: 25vw; margin: 2vw auto 9vw; }
+  body .apropos-texte p {
+    font-size: var(--texte);
+    line-height: 1.25;
+    text-align: justify;
+    margin-bottom: 1.2em;
+  }
+
+  /* ---------- ÉCRAN 4 : CONTACT & NEWSLETTER ---------- */
+  body .contact { justify-content: center; padding: 6vw 5vw 12vw; }
+  body .contact .titre-centre { font-size: clamp(22px, 10.2vw, 44px); }
+  body .trait-h.trait-large,
+  body #trait-contact { width: 64vw; max-width: none; }
+  body .contact-corps { grid-template-columns: 1fr; gap: 10vw; margin-top: 8vw; padding: 0; }
+  body .coordonnees { gap: 5vw; }
+  body .bloc-contact { font-size: clamp(12px, 3.8vw, 18px); line-height: 1.15; }
+  body .icone { width: clamp(20px, 6.6vw, 30px); height: clamp(20px, 6.6vw, 30px); }
+  body .contact-droite { padding-top: 0; }
+  body .bio { font-size: var(--texte); line-height: 1.25; max-width: 79vw; }
+  body .newsletter { width: min(338px, 86vw); }
+
+  /* ---------- Pages catégories : base ---------- */
+  body .categorie {
+    min-height: calc(100vh - var(--nav));
+    min-height: calc(100svh - var(--nav));
+  }
+
+  /* ---------- MIROIRS : titre vertical à gauche + 2 colonnes ---------- */
+  body .cat-miroirs {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4vw;
+    padding: 3vw 5.4vw 6vw 4.4vw;
+  }
+  body .cat-miroirs .titre-vertical { flex: none; flex-direction: row; gap: 1.5vw; }
+  body .cat-miroirs .titre-vertical h1 {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: var(--titre);
+  }
+  body .cat-miroirs .trait-v { width: 1px; height: 33vw; }
+  body .cat-miroirs .galerie {
+    flex: 1;
+    width: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.3vw 5.9vw;
+  }
+  body .cat-miroirs .ph { height: auto; aspect-ratio: 124 / 166; }
+  /* Ordre maquette : (3,4) (1,2) (5,6) (7,8) */
+  body .cat-miroirs .ph:nth-child(3) { order: 1; }
+  body .cat-miroirs .ph:nth-child(4) { order: 2; }
+  body .cat-miroirs .ph:nth-child(1) { order: 3; }
+  body .cat-miroirs .ph:nth-child(2) { order: 4; }
+  body .cat-miroirs .ph:nth-child(5) { order: 5; }
+  body .cat-miroirs .ph:nth-child(6) { order: 6; }
+  body .cat-miroirs .ph:nth-child(7) { order: 7; }
+  body .cat-miroirs .ph:nth-child(8) { order: 8; }
+
+  /* ---------- TABLES : titre en haut + 2 colonnes x 3 ---------- */
+  body .cat-tables {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 17vw;
+    padding: 12vw 8.2vw 8vw;
+  }
+  body .cat-tables .titre-vertical { flex-direction: column; align-items: center; gap: 2vw; }
+  body .cat-tables .titre-vertical h1 {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: var(--titre);
+  }
+  body .cat-tables .trait-v { width: 19vw; height: 1px; }
+  body .cat-tables .galerie { width: 100%; grid-template-columns: 1fr 1fr; gap: 10vw 6.9vw; }
+  body .cat-tables .ph { height: auto; aspect-ratio: 151 / 113; }
+  /* Ordre maquette : (1,6) (2,5) (3,4) */
+  body .cat-tables .ph:nth-child(1) { order: 1; }
+  body .cat-tables .ph:nth-child(6) { order: 2; }
+  body .cat-tables .ph:nth-child(2) { order: 3; }
+  body .cat-tables .ph:nth-child(5) { order: 4; }
+  body .cat-tables .ph:nth-child(3) { order: 5; }
+  body .cat-tables .ph:nth-child(4) { order: 6; }
+
+  /* ---------- PORTES : disposition en quinconce ---------- */
+  body .cat-portes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4.3vw;
+    row-gap: 0;
+    align-items: start;
+    justify-content: stretch;
+    padding: 16vw 8.7vw 10vw;
+  }
+  body .cat-portes .galerie { display: contents; }
+  body .cat-portes .titre-horizontal { grid-column: 1; grid-row: 1; text-align: center; }
+  body .cat-portes .titre-horizontal h1 { font-size: var(--titre); }
+  body .cat-portes .titre-horizontal .trait-h { width: 18.6vw; margin: 3vw auto 0; }
+  body .cat-portes .ph { width: 100%; height: auto; aspect-ratio: 154 / 205; }
+  body .cat-portes .ph:nth-child(1) { grid-column: 2; grid-row: 1; }
+  body .cat-portes .ph:nth-child(2) { grid-column: 2; grid-row: 2; margin-top: 40.9%; }
+  body .cat-portes .ph:nth-child(3) { grid-column: 1; grid-row: 2; margin-top: -46.8%; }
+  body .cat-portes .ph:nth-child(4) { grid-column: 1; grid-row: 3; margin-top: -51.3%; }
+
+  /* ---------- COFFRES & BUREAUX : titre en haut + 2 colonnes x 3 ---------- */
+  body .cat-bureaux {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16vw;
+    padding: 8vw 4vw;
+  }
+  body .cat-bureaux .titre-vertical { flex-direction: column; align-items: center; gap: 2vw; }
+  body .cat-bureaux .titre-vertical h1 {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: clamp(22px, 11.4vw, 50px);
+    white-space: nowrap;
+  }
+  body .cat-bureaux .trait-v { width: 49vw; height: 1px; }
+  body .cat-bureaux .galerie {
+    width: 100%;
+    padding-inline: 6.7vw;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;       /* photos 1-2-3 à gauche, 4-5-6 à droite */
+    gap: 11vw 6.6vw;
+  }
+  body .cat-bureaux .ph { height: auto; aspect-ratio: 1 / 1; }
+}
+
+/* ---------- Écrans très étroits (320 px et moins) ---------- */
+@media (max-width: 320px) {
+  body .ligne-email { flex-direction: column; }
+  body .ligne-email button { width: 100%; }
+}
+
+
+
+/* ================================================================
+   ANIMATIONS
+   ================================================================ */
+
+/* ---------- 1. NAV : léger zoom au survol ---------- */
+.nav-liste > li > a,
+.sous-menu a {
+  display: inline-block;          /* obligatoire pour que le zoom marche sur un lien */
+  transition: transform .25s ease, opacity .25s ease;
+}
+.ph-logo,
+.ph-logo-grand,
+.logo-lien { transition: transform .3s ease; }
+
+@media (hover: hover) {           /* survol : seulement sur ordinateur */
+  .nav-liste > li > a:hover,
+  .sous-menu a:hover { transform: scale(1.1); }
+  .logo-lien:hover .ph-logo,
+  .ph-logo:hover { transform: scale(1.08); }
+}
+
+/* ---------- 2. IMAGES : léger zoom au survol ---------- */
+.ph { overflow: hidden; }         /* l'image ne dépasse pas de son cadre */
+.ph img { transition: transform .6s ease, opacity .4s ease; }
+
+@media (hover: hover) {
+  .ph:hover img { transform: scale(1.06); }
+  .carte:hover .ph img { opacity: 1; }   /* sur Créations, la photo s'éclaircit */
+  .carte-titre { transition: transform .4s ease; }
+  .carte:hover .carte-titre { transform: translateY(-50%) scale(1.08); }
+}
+
+/* ---------- 3. PASSAGE D'UNE PAGE HTML À L'AUTRE ---------- */
+@keyframes fondu-entree {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fondu-sortie {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* Navigateurs récents : vraie transition entre deux pages */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .3s ease both fondu-sortie; }
+::view-transition-new(root) { animation: .5s ease both fondu-entree; }
+.nav { view-transition-name: nav; }      /* la barre reste fixe pendant la transition */
+
+/* Autres navigateurs : la page apparaît simplement en fondu */
+@supports not (view-transition-name: none) {
+  body { animation: fondu-entree .6s ease both; }
+}
+
+/* ---------- Respect des personnes qui désactivent les animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
+.ph-fond img { transition: none !important;}
+.ph-fond:hover img { transform: none !important; }
+
+/* ---------- POP-UP DE CONFIRMATION DE L'INSCRIPTION ---------- */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .7);
+  animation: apparition-popup .3s ease both;
+}
+.popup[hidden] { display: none; }
+.popup-boite {
+  width: min(90vw, 420px);
+  padding: 32px 28px;
+  text-align: center;
+  background: #000;
+  border: 1px solid #fff;
+  border-radius: 12px;
+}
+.popup-boite h3 { font-size: clamp(26px, 6vw, 36px); font-weight: 300; margin-bottom: 12px; }
+.popup-boite p { font-size: clamp(15px, 4vw, 20px); line-height: 1.4; margin-bottom: 24px; }
+.popup-boite button {
+  height: 40px;
+  padding: 0 24px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+}
+.popup-boite button:hover { background: #fff; color: #000; }
+@keyframes apparition-popup { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* Logo dans la nav : image entière, sans être rognée */
+.logo-lien { display: block; flex: none; }
+.ph-logo img { object-fit: contain; }
+#logopetit{width: 100px;
+    height: fit-content;;}
