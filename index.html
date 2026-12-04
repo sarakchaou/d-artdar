@@ -143,10 +143,10 @@
   <a href="https://www.instagram.com/d_art_dar/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de D'Art Dar">
     <i class="fa-brands fa-instagram" aria-hidden="true"></i>
   </a>
-  <a href="https://www.facebook.com/search/top?q=d%27art%20%D8%AF%D8%A7%D8%B1" target="_blank" rel="noopener noreferrer" aria-label="Facebook de D'Art Dar">
+  <a href="https://www.facebook.com/profile.php?id=100070910260434" target="_blank" rel="noopener noreferrer" aria-label="Facebook de D'Art Dar">
     <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
   </a>
-</div>
+      </div>
     </address>
 
     <div class="contact-droite">
@@ -156,10 +156,12 @@
       
         <h3>Ne manquez rien</h3>
         <p class="sous-titre">Inscrivez-vous à notre Newsletter</p>
-        <input type="text" name="nom" placeholder="Nom et Prénom" aria-label="Nom et prénom">
+                <label for="nom" class="invisible">Nom et prénom</label>
+        <input id="nom" type="text" name="nom" autocomplete="name" placeholder="Nom et Prénom">
         <div class="ligne-email">
           
-          <input type="email" name="email" placeholder="nomprénom@exemple.com" aria-label="Adresse e-mail" required>
+                    <label for="email" class="invisible">Adresse e-mail</label>
+          <input id="email" type="email" name="email" autocomplete="email" placeholder="nomprénom@exemple.com" required>
           <button type="submit">Envoyer</button>
         </div>
       </form>
