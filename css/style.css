@@ -111,6 +111,7 @@ ul { list-style: none; }
   max-width: 1054px;
   padding: 0 20px;
   margin-top: -80px;
+  text-transform: uppercase;
 }
 .ph-logo-grand {
   position: absolute;
@@ -727,3 +728,6 @@ body .carte { height: auto; aspect-ratio: 1 / 1; }
 .ph-logo img { object-fit: contain; }
 #logopetit{width: 100px;
     height: fit-content;;}
+
+
+.nav nav {display: contents; }
